@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Privado</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      width: 90%;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #4facfe;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #00c6ff;
+    }
+
+    #error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+      input, button {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Acceso protegido</h2>
+    <input type="password" id="password" placeholder="Escribe la contraseña">
+    <br>
+    <button onclick="verificar()">Entrar</button>
+    <div id="error"></div>
+  </div>
+
+  <script>
+    function verificar() {
+      const clave = document.getElementById("password").value.trim().toLowerCase();
+      const error = document.getElementById("error");
+      if (clave === "ñangon") {
+        window.location.href = "https://www.youtube.com/watch?v=f_WuRfuMXQw&ab_channel=SheeshBruh";
+      } else {
+        error.textContent = "Contraseña incorrecta. Intenta de nuevo.";
+      }
+    }
+  </script>
+
+</body>
+</html>
